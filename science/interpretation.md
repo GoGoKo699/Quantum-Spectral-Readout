@@ -69,12 +69,12 @@ For evolution access, a normalized call $`e^{-itH}`$ is a physical call $`e^{-i(
 ```math
 N_\rho=O((B/\Delta)^2),\qquad
 T_{\rm physical}
-=O\!\left(\frac{B}{\Delta^2}\log^3(B/\Delta)\right),
+=O\!\left(\frac{B}{\Delta^2}\log^2(B/\Delta)\right),
 ```
 
-with $`O(\Delta^{-1})`$ maximum interaction time per retained specimen. This is a unit conversion, not a free physical amplification of the Hamiltonian. An implementation may have overhead that depends on duration, requested accuracy, system size, or control strength.
+with $`O(\Delta^{-1})`$ maximum interaction time per retained specimen for the fixed-allocation algorithm. Narrow windows now have width $`O(\Delta)`$. They can reduce the physical cost by up to the displayed logarithmic factor, as specified in the [clustered-spectrum theorem](clustered_spectra.md). The optional pilot adds repeated clocks on its own specimens. An implementation may have overhead that depends on duration, requested accuracy, system size, or control strength.
 
-For a supplied block encoding of $`A/\alpha`$, the query bound instead uses $`\epsilon=\Delta/\alpha`$ in the regime $`0\lt \Delta/\alpha\le1/4`$ and becomes $`O((\alpha/\Delta)^2\log^3(\alpha/\Delta))`$. Query cost and physical interaction time are distinct. The comparison with density-operator spectrum lower bounds depends critically on this normalization; [Lower bounds, Section 10](lower_bounds.md#10-detailed-comparison-with-wangs-2026-spectrum-lower-bound) works through it explicitly.
+For a supplied block encoding of $`A/\alpha`$, the query bound uses $`\epsilon=\Delta/\alpha`$ in the regime $`0\lt \Delta/\alpha\le1/4`$ and becomes $`O((\alpha/\Delta)^2\log^2(\alpha/\Delta))`$ in general. Query cost and physical interaction time are distinct. The comparison with density-operator spectrum lower bounds depends on this normalization, as derived in [Lower bounds, Section 10](lower_bounds.md#10-detailed-comparison-with-wangs-2026-spectrum-lower-bound).
 
 ## Boundaries of the claim
 
@@ -83,7 +83,7 @@ The proved theorem covers arbitrary finite-dimensional Hermitian contractions, a
 The following remain outside the result:
 
 - A tight joint frontier between source calls, Hamiltonian resources, and coherent duration.
-- A matching small-dimension upper for every source model, or a theorem for expected stopping costs.
+- A matching small-dimension upper for every source model or a sharp adaptive time lower bound on clustered laws.
 - Guaranteed accuracy for sharp thresholds, rare-event relative errors, or general low-temperature relative quantities.
 - Correlated source sequences, approximate block encodings specified only by top-block error, or unrestricted stability under noncommuting Hamiltonian perturbations.
 - A graph-local query improvement, a QRAM advantage, or a practical hardware speedup.

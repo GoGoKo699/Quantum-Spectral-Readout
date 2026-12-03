@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run both finite verification scripts and record reports with source hashes.
+"""Run the finite verification scripts and record reports with source hashes.
 
 The numerical assertions check selected finite identities, not the general
 theorems. All paths are resolved relative to this file, independent of cwd.
@@ -34,6 +34,12 @@ CHECKS = (
         "spectral_lower_validation.json",
         "all_checks_passed",
     ),
+    (
+        "clustered_spectra",
+        "validate_clustered_spectra.py",
+        "clustered_spectra_validation.json",
+        "all_checks_passed",
+    ),
 )
 
 
@@ -66,8 +72,7 @@ def main() -> int:
             name: sha256(BASE / name)
             for name in (
                 "run_all.py",
-                "validate_spectral_coupling.py",
-                "validate_spectral_lower.py",
+                *(script_name for _, script_name, _, _ in CHECKS),
                 "exact_cdf_projection.py",
                 "requirements.txt",
             )

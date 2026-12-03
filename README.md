@@ -19,13 +19,21 @@ For rational $`0\lt \epsilon\le1/4`$, the proved upper bounds are:
 | Resource | Achieved bound |
 |---|---:|
 | Independent copies of $`\rho`$ | $`O(\epsilon^{-2})`$ |
-| Total controlled-Hamiltonian interaction time | $`O(\epsilon^{-2}\log^3(1/\epsilon))`$ |
-| Exact normalized block-encoding queries, as an alternative interface | $`O(\epsilon^{-2}\log^3(1/\epsilon))`$ |
-| Evolution time or block queries while retaining one specimen | $`O(\epsilon^{-1})`$ |
+| Total controlled-Hamiltonian interaction time | $`O(\epsilon^{-2}\log^2(1/\epsilon))`$ in general |
+| Exact normalization-one block-encoding queries, as an alternative interface | $`O(\epsilon^{-2}\log^2(1/\epsilon))`$ in general |
+| Evolution time or block queries while retaining one specimen | $`O(\epsilon^{-1})`$ for a fixed allocation and main samples, $`O(\epsilon^{-1}\log\log(1/\epsilon))`$ for adaptive pilot samples |
 | Classical output size | $`O(\epsilon^{-1}\log^2(1/\epsilon))`$ bits |
 | Classical processing | $`\widetilde O(\epsilon^{-2})`$ bit operations |
 
-Controlled evolution is explicitly supplied, and time means the sum of absolute interaction durations across all experiments. Block-encoding queries are a different access model, not an identification of physical time with gate count. State preparation, oracle construction, known gates, workspace, and finite-accuracy implementation have separate accounting in the [model](science/model.md) and [upper-bound proof](science/multilevel_algorithm.md).
+The [clustered-spectrum theorem](science/clustered_spectra.md) improves the total interaction bound when $`s`$ windows of width $`O(\epsilon)`$ contain at least $`1-\eta`$ of the source's spectral mass. Write $`L=\Theta(\log(1/\epsilon))`$ and $`K=\min\{L,\max\{1,\lceil\log_2s\rceil\}\}`$. The cost is
+
+```math
+O\!\left(\epsilon^{-2}[1+K^2+\eta(L-K)^2]\right).
+```
+
+For a fixed number of windows and $`\eta=O(L^{-2})`$, the total Hamiltonian cost is $`O(\epsilon^{-2})`$. The estimator returns the full law, including the mass outside those windows. A charged pilot can obtain the same instance-dependent bound in expectation and on the success event without knowing $`s`$, $`\eta`$, or the window locations. The generic bound remains a deterministic cost cap.
+
+Controlled evolution is explicitly supplied, and time means the sum of absolute interaction durations across all experiments. Block-encoding queries are counted separately from physical time and gate count. The [model](science/model.md) and [upper-bound proof](science/multilevel_algorithm.md) account for state preparation, oracle construction, known gates, workspace, and finite-accuracy implementation.
 
 An additional $`O(b)`$ bit operations handles a binary rational tolerance encoded in $`b`$ bits; the table's bound concerns the subsequent reconstruction. The proof makes this preprocessing explicit by rounding the tolerance down to a dyadic power.
 
@@ -49,7 +57,7 @@ The classical output can therefore answer later smooth energy questions without 
 
 ## Contribution and relationship to prior work
 
-The upper proof specializes established phase estimation, nondemolition measurements, distribution-valued multilevel Monte Carlo, and isotonic regression to the fresh-copy interface. The generic coherent-source Hamiltonian-query upper exponent is already implied by Li–Liao–Yang's 2026 spectral-sampling and distribution-estimation components. The result here supplies an explicit fresh-copy realization with source and evolution accounting, together with a normalized-interface lower bound against stronger coherent algorithms.
+The upper proof uses established phase estimation, nondemolition measurements, distribution-valued multilevel Monte Carlo, and isotonic regression. Li–Liao–Yang's spectral sampling and distribution estimation already imply the generic coherent-source Hamiltonian-query exponent. Scali and collaborators demonstrate sparse reconstruction with ensemble phase estimation in the same Wasserstein metric. The addition here is a cost guarantee for the full weighted law from fresh copies that adapts to clustered energies, together with a normalized-interface lower bound for the general task even under stronger coherent access.
 
 The lower-bound machinery is standard. Its task-specific part is an ordered spectral packing, a decoder for arbitrary Wasserstein outputs, and a weak block-encoding completion that fixes the access normalization. The [source-by-source comparison](references/related_work.md) credits inherited results and treats the closest 2026 spectrum-estimation and multilevel-estimation work. No exhaustive priority certification or practical hardware advantage is claimed.
 
@@ -59,6 +67,7 @@ The lower-bound machinery is standard. Its task-specific part is an ordered spec
 |---|---|
 | [Task and access models](science/model.md) | Exact input, output, success, normalization, and resource conventions |
 | [Fresh-copy multilevel algorithm](science/multilevel_algorithm.md) | Instrument coupling, uniform error, valid probability reconstruction, finite precision, and general block encodings |
+| [Clustered spectra](science/clustered_spectra.md) | An instance-dependent time bound with outlying mass and an allocation learned from a fresh-copy pilot |
 | [Lower bounds](science/lower_bounds.md) | Dimension-sensitive Hamiltonian obstruction and separate source-access obstructions |
 | [Resource comparison](science/resources.md) | Achieved costs and comparisons under matched metrics and interfaces |
 | [Interpretation and boundaries](science/interpretation.md) | Physical meaning, observable queries, energy units, and unsupported extensions |

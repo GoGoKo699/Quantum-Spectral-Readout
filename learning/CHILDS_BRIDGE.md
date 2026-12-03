@@ -1,6 +1,6 @@
 # From Childs's quantum algorithms notes to spectral readout
 
-[Overview](../README.md) · [Thirty milestones](MILESTONES.md) · [Model](../science/model.md) · [Upper proof](../science/multilevel_algorithm.md) · [Lower proof](../science/lower_bounds.md)
+[Overview](../README.md) · [Thirty milestones](MILESTONES.md) · [Model](../science/model.md) · [Upper proof](../science/multilevel_algorithm.md) · [Clustered spectra](../science/clustered_spectra.md) · [Lower proof](../science/lower_bounds.md)
 
 An energy measurement produces one outcome. This project asks how much quantum access is needed to return a classical approximation to the entire energy distribution of a supplied source. The useful connection to quantum algorithms is that phase estimation both reads spectral information and controls how the measured system changes. Retaining that system lets two measurement resolutions refer to the same underlying energy.
 
@@ -185,6 +185,14 @@ T=O(\epsilon^{-2}\log^3(1/\epsilon)).
 ```
 
 Most copies are spent on cheap coarse measurements; fewer are spent on expensive fine corrections. The [resource comparison](../science/resources.md#2-independent-fine-qpe-baseline) derives the direct $`O(\epsilon^{-3})`$ baseline that resolves every independent sample finely. The multilevel construction improves that baseline's Hamiltonian exponent. A coherent-source upper with exponent two already follows from prior work; the present comparison concerns which source interface suffices.
+
+### Narrow windows localize the fine corrections
+
+Childs §4.3 gives the probability for one Fourier readout. Use that probability and the shared eigenphase of §4 to take the median of five retained readouts. Three must miss by the stated distance for the median to miss. Consequently a threshold far from the latent energy is unlikely to lie between the fine and coarse outputs.
+
+The generic argument above integrates the variance first. When the source lies in a few narrow windows, retain the threshold location in the fine-level proof. Take the square root of the conditional second-moment bound, then integrate. The resulting tail falls as distance to the window to the power $`-3/2`$, which is integrable. A window therefore contributes on the scale of its width plus the clock resolution. At late levels this localizes the expected correction error, even when the window contains several unresolved energies.
+
+For example, if two windows of target-order width contain probabilities $`0.55`$ and $`0.44`$, the covered fine-level absolute-error estimate carries the weights $`\sqrt{0.55}+\sqrt{0.44}`$. The remaining one percent enters through its own integrated second-moment estimate. It remains in the measured law. The [proof](../science/clustered_spectra.md#3-allocating-coarse-and-fine-samples) shows which level counts this changes, and the [pilot](../science/clustered_spectra.md#4-learning-the-allocation-from-a-pilot) explains how extra specimens can estimate concentration without the true window labels.
 
 ### Signed corrections must be made into a valid output
 

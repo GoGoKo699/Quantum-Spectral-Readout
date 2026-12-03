@@ -7,6 +7,7 @@
 - [Overview](README.md): Main statements, scope, and navigation.
 - [Model](science/model.md): Input, source access, controlled evolution, normalized block encodings, and resource conventions.
 - [Upper theorem](science/multilevel_algorithm.md): Retained-system phase measurements, multilevel CDF estimation, isotonic reconstruction, and finite-accuracy accounting.
+- [Clustered spectra](science/clustered_spectra.md): Localization of fine corrections, allocation for concentrated and outlying mass, and a pilot that learns the allocation at charged cost.
 - [Lower bounds](science/lower_bounds.md): Ordered spectral hypercube, arbitrary-output decoder, continuous and discrete oracle bounds, and separate source bounds.
 - [Resources](science/resources.md): Matched comparisons and costs.
 - [Interpretation](science/interpretation.md): Observable implications, physical units, and limitations.
@@ -23,7 +24,7 @@
 
 - Understand the story: README.md → science/model.md → science/interpretation.md → science/resources.md. The question is how to produce a reusable classical energy distribution with independently charged source and Hamiltonian resources.
 - Study the project: learning/CHILDS_BRIDGE.md alongside learning/MILESTONES.md; follow each milestone's references into science/. The anchor supplies the algorithms foundation; the repository supplies the transport, instrument, multilevel, and reconstruction connections.
-- Inspect the upper theorem: science/model.md for the exact interfaces, then science/multilevel_algorithm.md for the retained-system instrument, variance allocation, positive reconstruction, block-encoding extension, and implementation costs.
+- Inspect the upper theorem: science/model.md for the exact interfaces, then science/multilevel_algorithm.md for the retained-system instrument, positive reconstruction, and block-encoding extension. Use science/clustered_spectra.md for the strongest allocation bounds and their proof.
 - Inspect the lower theorem: science/lower_bounds.md for the ordered spectral packing, arbitrary-output quantile decoder, weak oracle construction, adaptive summed-time bound, and separate source-access families.
 - Compare prior work: references/related_work.md and science/resources.md. Preserve the access model, loss metric, normalization, dimension, and charged resources of each comparator.
 - Reproduce the finite checks: verification/README.md, then run python3 verification/run_all.py from the repository root in the documented environment. Expected reports and their scope are identified there.
@@ -31,6 +32,8 @@
 ## Reading constraints
 
 The source may be mixed and energy coherent; fresh copies do not grant a preparation unitary, inverse, purification, or reflection. Repeated measurements are conditionally independent given the common latent eigenphase, with the full enlarged workspace retained in the block-encoding interface. Total interaction time sums all absolute evolution durations, including parallel experiments. Normalized block-encoding queries are a separate access model.
+
+The instance-dependent bound depends on mass in windows of target-order width. The returned law includes outlying mass. The data-dependent schedule charges an independent pilot and its extra per-specimen repetitions.
 
 The Hamiltonian lower bound is dimension sensitive and uses a different hard family from the copy lower bound. Pairwise hard-family transport and arbitrary-output decoding have different constants. There is no joint per-instance frontier, universal depth lower bound, or claimed practical advantage. Wasserstein accuracy controls smooth observables but does not automatically give sharp-projector or relative rare-event guarantees. The binary tolerance input adds O(b) preprocessing to the stated reconstruction cost.
 

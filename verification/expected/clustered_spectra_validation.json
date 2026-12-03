@@ -1,0 +1,194 @@
+{
+  "scope": "Finite Dirichlet-kernel checks, allocation factors and exact pilot marginal examples.",
+  "localization": {
+    "evolution": {
+      "5": {
+        "clustered": {
+          "integrated_retained_second_moment": 0.1283866807189336,
+          "integrated_retained_root_second_moment": 0.3046065931495765,
+          "integrated_reset_second_moment": 0.3348957062885967
+        },
+        "diffuse": {
+          "integrated_retained_second_moment": 0.06598521468114563,
+          "integrated_retained_root_second_moment": 0.3632588060673476,
+          "integrated_reset_second_moment": 0.664844971787321
+        },
+        "clustered_root_moment_over_spacing": 9.747410980786448,
+        "diffuse_root_moment_over_root_spacing": 2.0549021207676037
+      },
+      "7": {
+        "clustered": {
+          "integrated_retained_second_moment": 0.01646852014447426,
+          "integrated_retained_root_second_moment": 0.047057759812607146,
+          "integrated_reset_second_moment": 0.27078331045403936
+        },
+        "diffuse": {
+          "integrated_retained_second_moment": 0.01651690565702012,
+          "integrated_retained_root_second_moment": 0.18175108574450632,
+          "integrated_reset_second_moment": 0.6608244298903434
+        },
+        "clustered_root_moment_over_spacing": 6.023393256013715,
+        "diffuse_root_moment_over_root_spacing": 2.056278803487329
+      },
+      "9": {
+        "clustered": {
+          "integrated_retained_second_moment": 0.002328291330515101,
+          "integrated_retained_root_second_moment": 0.009429503063225113,
+          "integrated_reset_second_moment": 0.26566181117546384
+        },
+        "diffuse": {
+          "integrated_retained_second_moment": 0.004091060442723034,
+          "integrated_retained_root_second_moment": 0.09025913222065865,
+          "integrated_reset_second_moment": 0.6606428528748303
+        },
+        "clustered_root_moment_over_spacing": 4.827905568371258,
+        "diffuse_root_moment_over_root_spacing": 2.0423310226317097
+      }
+    },
+    "block_encoding": {
+      "5": {
+        "clustered": {
+          "integrated_retained_second_moment": 0.08488719562111659,
+          "integrated_retained_root_second_moment": 0.1949485542600565,
+          "integrated_reset_second_moment": 0.27723657529672363
+        },
+        "diffuse": {
+          "integrated_retained_second_moment": 0.08162385414169401,
+          "integrated_retained_root_second_moment": 0.39757583176571254,
+          "integrated_reset_second_moment": 0.6655173440443973
+        },
+        "clustered_root_moment_over_spacing": 6.238353736321808,
+        "diffuse_root_moment_over_root_spacing": 2.2490285334193385
+      },
+      "7": {
+        "clustered": {
+          "integrated_retained_second_moment": 0.026712414906932925,
+          "integrated_retained_root_second_moment": 0.08095322691065782,
+          "integrated_reset_second_moment": 0.2690377285343848
+        },
+        "diffuse": {
+          "integrated_retained_second_moment": 0.020379318217704643,
+          "integrated_retained_root_second_moment": 0.19871276956142914,
+          "integrated_reset_second_moment": 0.6604550241386471
+        },
+        "clustered_root_moment_over_spacing": 10.3620130445642,
+        "diffuse_root_moment_over_root_spacing": 2.2481783498439407
+      },
+      "9": {
+        "clustered": {
+          "integrated_retained_second_moment": 0.0011784073406161208,
+          "integrated_retained_root_second_moment": 0.009426475797594425,
+          "integrated_reset_second_moment": 0.26456416936836463
+        },
+        "diffuse": {
+          "integrated_retained_second_moment": 0.005091797505666601,
+          "integrated_retained_root_second_moment": 0.09924283513838908,
+          "integrated_reset_second_moment": 0.6606265353145162
+        },
+        "clustered_root_moment_over_spacing": 4.826355608368345,
+        "diffuse_root_moment_over_root_spacing": 2.2456090147370715
+      }
+    }
+  },
+  "allocation": [
+    {
+      "levels": 12,
+      "windows": 1,
+      "leakage": 0,
+      "normalized_time_before_rounding": 2.669384694274468,
+      "normalized_copies_before_rounding": 0.6933626837575413,
+      "profile_factor": 2
+    },
+    {
+      "levels": 24,
+      "windows": 2,
+      "leakage": 0.002,
+      "normalized_time_before_rounding": 4.391380014140093,
+      "normalized_copies_before_rounding": 0.7825840775859446,
+      "profile_factor": 3.058
+    },
+    {
+      "levels": 48,
+      "windows": 32,
+      "leakage": 0.01,
+      "normalized_time_before_rounding": 43.65421274836115,
+      "normalized_copies_before_rounding": 4.364054083146187,
+      "profile_factor": 44.49
+    },
+    {
+      "levels": 48,
+      "windows": 4503599627370496,
+      "leakage": 1,
+      "normalized_time_before_rounding": 2154,
+      "normalized_copies_before_rounding": 10.43749999999983,
+      "profile_factor": 2305
+    }
+  ],
+  "pilot": {
+    "evolution": {
+      "normalized_eigenvalues": [
+        -0.28571428571428586,
+        -0.20203050891044225,
+        -0.06421282039759692,
+        3.3161097875592354e-17,
+        0.10913314607145864,
+        0.20203050891044233,
+        0.5714285714285717,
+        0.6356413918261683,
+        0.7480097110713989
+      ],
+      "weighted_input_law": [
+        0.011428571428571429,
+        0.51,
+        0.011428571428571429,
+        0.011428571428571429,
+        0.011428571428571429,
+        0.011428571428571429,
+        0.011428571428571429,
+        0.41,
+        0.011428571428571429
+      ],
+      "bin_width": 0.03125,
+      "pilot_top_bins": [
+        52,
+        25
+      ],
+      "maximum_conditional_tail": 1.205488073827062e-09,
+      "true_outlying_mass": 0.08,
+      "pilot_outlying_mass_certificate": 0.082164366533712
+    },
+    "block_encoding": {
+      "normalized_eigenvalues": [
+        -0.28571428571428586,
+        -0.20203050891044225,
+        -0.06421282039759692,
+        3.3161097875592354e-17,
+        0.10913314607145864,
+        0.20203050891044233,
+        0.5714285714285717,
+        0.6356413918261683,
+        0.7480097110713989
+      ],
+      "weighted_input_law": [
+        0.011428571428571429,
+        0.51,
+        0.011428571428571429,
+        0.011428571428571429,
+        0.011428571428571429,
+        0.011428571428571429,
+        0.011428571428571429,
+        0.41,
+        0.011428571428571429
+      ],
+      "bin_width": 0.03125,
+      "pilot_top_bins": [
+        52,
+        25
+      ],
+      "maximum_conditional_tail": 1.1924543644107387e-08,
+      "true_outlying_mass": 0.08,
+      "pilot_outlying_mass_certificate": 0.08218135591095105
+    }
+  },
+  "all_checks_passed": true
+}
