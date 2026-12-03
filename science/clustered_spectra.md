@@ -84,7 +84,7 @@ The coarse expected integrated error is therefore $`O(\epsilon/\sqrt A)`$. At th
 =O(\epsilon/\sqrt A).
 ```
 
-Indeed, the first term is bounded by a constant times $`\epsilon A^{-1/2}\sum_{\ell>K}(s h_\ell)^{1/4}`$, which is a bounded geometric series because $`s h_K\leq1`$ whenever $`K<L`$. The second uses the inverse-allocation sum with $`q=m`$. If $`\eta=0`$, this term vanishes. Since these are variance bounds for the full $`D_\ell`$, every paired sample retains its ordinary signed correction and the telescope has the correct expectation on the entire law.
+Indeed, the first term is bounded by a constant times $`\epsilon A^{-1/2}\sum_{\ell>K}(s h_\ell)^{1/4}`$, which is a bounded geometric series because $`s h_K\leq1`$ whenever $`K\lt L`$. The second uses the inverse-allocation sum with $`q=m`$. If $`\eta=0`$, this term vanishes. Since these are variance bounds for the full $`D_\ell`$, every paired sample retains its ordinary signed correction and the telescope has the correct expectation on the entire law.
 
 The coarse copy count uses $`\sum_\ell h_\ell(\ell+1)^2=O(1)`$. The fine count uses $`s h_K\leq1`$ and $`\sum_{r\geq1}2^{-r}(r+1)^2=O(1)`$. Thus the full copy count is $`O(\epsilon^{-2})`$. Multiplying each level count by its cost $`O(h_\ell^{-1})`$ gives:
 
