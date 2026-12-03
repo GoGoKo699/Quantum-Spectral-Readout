@@ -24,8 +24,10 @@ Write $`L=\Theta(\log(1/\epsilon))`$. A tilde suppresses logarithms in inverse p
 | Coherent spectral sampler followed by Li–Liao–Yang distribution learning | $`\widetilde O(\epsilon^{-1})`$ controlled preparation/inverse calls | $`\widetilde O(\epsilon^{-2})`$ | No maximum-run bound asserted here |
 | Retained-copy multilevel algorithm, copy-efficient allocation | $`O(\epsilon^{-2})`$ physical copies | $`O(\epsilon^{-2}L^3)`$ | $`O(\epsilon^{-1})`$ |
 | Retained-copy multilevel algorithm, alternative allocation | $`O(\epsilon^{-2}L)`$ physical copies | $`O(\epsilon^{-2}L^2)`$ | $`O(\epsilon^{-1})`$ |
+| Retained-copy allocation for $`s`$ target-width windows with outlying mass at most $`\eta`$ | $`O(\epsilon^{-2})`$ physical copies | $`O(\epsilon^{-2}[1+K^2+\eta(L-K)^2])`$, where $`K=\min\{L,\max\{1,\lceil\log_2s\rceil\}\}`$ | $`O(\epsilon^{-1})`$ |
+| Allocation learned from a charged pilot | $`O(\epsilon^{-2})`$ physical copies | The same instance-dependent bound in expectation and on the success event, with deterministic cap $`O(\epsilon^{-2}L^2)`$ | $`O(\epsilon^{-1}\log(2L))`$ |
 
-The Lin–Tong row is derived from their published variance and expected-time guarantees below. It does not establish cubic optimality for all possible uses of their data. The coherent row follows from [Li–Liao–Yang, Lemmas 35–37](https://arxiv.org/pdf/2608.22769v2) with generic Hamiltonian access separated from graph implementation cost. The final two rows are proved in [the algorithm chapter](multilevel_algorithm.md).
+The Lin–Tong row specializes their published variance and expected-time guarantees below. The coherent row follows from [Li–Liao–Yang, Lemmas 35–37](https://arxiv.org/pdf/2608.22769v2) with generic Hamiltonian access separated from graph implementation cost. The first two retained-copy allocations are in [the original algorithm chapter](multilevel_algorithm.md). The [clustered-spectrum theorem](clustered_spectra.md) gives the last two rows and attains $`O(\epsilon^{-2}L^2)`$ in general using the same $`O(\epsilon^{-2})`$ copies.
 
 The [lower-bound chapter](lower_bounds.md) proves the following separate minimax statements:
 

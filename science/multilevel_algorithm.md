@@ -1,5 +1,7 @@
 # Full spectral readout from fresh source copies: upper bound
 
+This chapter develops the retained instrument and the original multilevel estimator. The [clustered-spectrum theorem](clustered_spectra.md) improves the general interaction cost by one logarithm at the same copy order, and gives a stronger bound when the spectral mass is concentrated.
+
 [Overview](../README.md) · [Model](model.md) · [Lower bounds](lower_bounds.md) · [Resources](resources.md)
 
 ## 1. Statement, access model, and attribution

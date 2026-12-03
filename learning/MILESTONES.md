@@ -217,25 +217,25 @@ Within each phase the route moves from individual objects and mechanisms to thei
 
 **Central question.** Why does the coarse/fine correction have small variance even for atomic spectra?
 
-**Understanding target.** Relate the squared difference of two threshold indicators, integrated over the threshold, to the distance between their readouts. Combine this identity with the coupling bound to obtain integrated variance of order $`h_\ell`$. Add variances across independent batches before taking the final square root.
+**Understanding target.** Relate the squared difference of two threshold indicators, integrated over the threshold, to the distance between their readouts. Combine this identity with the coupling bound to obtain integrated variance of order $`h_\ell`$. For clustered energies, preserve threshold location and integrate the square root of the median-of-five tail bound to see why a fine correction is localized near the windows.
 
 **Dependencies and story role.** [M08](#m08-independent-samples-and-variance), [M09](#m09-coupling-and-multilevel-telescoping), [M14](#m14-retaining-a-specimen-preserves-a-latent-phase), [M16](#m16-one-output-grid-for-every-resolution). This is the statistical bridge from one retained pair to the whole distribution estimator.
 
 **Conceptual connection.** Integrated CDF loss makes proximity of paired energies useful without a density or pointwise smoothness assumption.
 
-**Sources.** [Upper bound §5](../science/multilevel_algorithm.md#5-multilevel-cdf-estimator-and-variance-addition); [bridge §5](CHILDS_BRIDGE.md#5-from-coupled-readouts-to-a-classical-probability-measure); [multilevel antecedents and specialization](../references/related_work.md#cdf-estimation-and-the-multilevel-bridge).
+**Sources.** [Upper bound §5](../science/multilevel_algorithm.md#5-multilevel-cdf-estimator-and-variance-addition); [fine correction localization](../science/clustered_spectra.md#2-localizing-a-fine-correction); [bridge §5](CHILDS_BRIDGE.md#5-from-coupled-readouts-to-a-classical-probability-measure); [multilevel antecedents and specialization](../references/related_work.md#cdf-estimation-and-the-multilevel-bridge).
 
 ### M18. Allocating specimens across resolutions
 
 **Central question.** How should sample counts balance shrinking correction variance against growing experiment cost?
 
-**Understanding target.** Connect variance of order $`h_\ell`$ with per-pair cost of order $`h_\ell^{-1}`$. Understand the allocation yielding $`O(\epsilon^{-2})`$ copies and $`O(\epsilon^{-2}\log^3(1/\epsilon))`$ total interaction. Distinguish the alternative allocation's logarithmic tradeoff from a proved optimal joint frontier.
+**Understanding target.** Connect variance of order $`h_\ell`$ with per-pair cost of order $`h_\ell^{-1}`$. See how a capped level allocation attains $`O(\epsilon^{-2})`$ copies with $`O(\epsilon^{-2}\log^2(1/\epsilon))`$ total interaction. Explain why a few narrow windows decrease the fine-level sample counts and how a charged pilot can select the counts without a supplied window profile.
 
 **Dependencies and story role.** [M15](#m15-uniform-energy-readout-without-a-gap-promise), [M17](#m17-integrated-variance-of-a-cdf-correction). This assembles the individual resolution costs into the first total-resource statement.
 
-**Conceptual connection.** The longest retained experiment uses $`O(1/\epsilon)`$ interaction, but the sum across all experiments is the Hamiltonian resource being optimized.
+**Conceptual connection.** Total interaction is a sum over specimens. Pilot repetitions lengthen the longest specimen experiment while allowing fewer later fine interactions on a concentrated source.
 
-**Sources.** [Upper bound §6](../science/multilevel_algorithm.md#6-parameter-allocation-and-interaction-resources); [resource table](../science/resources.md#1-common-task-and-resource-units); [bridge §5](CHILDS_BRIDGE.md#5-from-coupled-readouts-to-a-classical-probability-measure).
+**Sources.** [Original allocation](../science/multilevel_algorithm.md#6-parameter-allocation-and-interaction-resources); [clustered allocation](../science/clustered_spectra.md#3-allocating-coarse-and-fine-samples); [pilot](../science/clustered_spectra.md#4-learning-the-allocation-from-a-pilot); [resource table](../science/resources.md#1-common-task-and-resource-units); [bridge §5](CHILDS_BRIDGE.md#5-from-coupled-readouts-to-a-classical-probability-measure).
 
 ### M19. Turning signed corrections into probabilities
 
@@ -361,7 +361,7 @@ Within each phase the route moves from individual objects and mechanisms to thei
 
 **Central question.** Which apparent improvements survive matching the task, access model, and normalization?
 
-**Understanding target.** Compare the retained-copy construction with fine-QPE sampling, the published approximate-CDF specialization, and the inherited coherent-source upper. Preserve preparation inverses, graph implementation costs, and density-operator normalization in each comparison. Translate physical energy tolerance and interaction time before interpreting a normalized resource formula.
+**Understanding target.** Compare the retained-copy construction with fine-QPE sampling, ensemble-based sparse reconstruction, the published approximate-CDF specialization, and the inherited coherent-source upper. Preserve the output metric, preparation inverses, graph implementation costs, and density-operator normalization in each comparison. Translate physical energy tolerance and interaction time before interpreting a normalized resource formula.
 
 **Dependencies and story role.** [M18](#m18-allocating-specimens-across-resolutions), [M21](#m21-general-block-encodings-preserve-the-weighted-law), [M26](#m26-charging-every-hamiltonian-interaction), [M28](#m28-separate-source-copy-and-source-query-obstructions). This places the proved consequences beside the closest results under comparable assumptions.
 
@@ -373,7 +373,7 @@ Within each phase the route moves from individual objects and mechanisms to thei
 
 **Central question.** What follows when the construction, converse, and access distinctions are combined?
 
-**Understanding target.** Explain why independent source copies achieve the optimal Hamiltonian precision exponent up to logarithms in the worst case when $`d=\Omega(\epsilon^{-1})`$, while the lower law remains dimension sensitive. Interpret simultaneous Lipschitz-observable control and its classical evaluation cost. Preserve the separate-family qualification and the unresolved joint frontier, small-dimension upper, and universal depth questions.
+**Understanding target.** Explain why independent source copies achieve the optimal Hamiltonian precision exponent up to logarithms in the worst case when $`d=\Omega(\epsilon^{-1})`$. Explain when a concentrated law needs no such logarithms in the upper bound, including small outlying mass. Interpret simultaneous Lipschitz-observable control and its classical evaluation cost. Keep the dimension-sensitive lower law and the distinct source and interaction obstructions in view.
 
 **Dependencies and story role.** [M22](#m22-implementation-error-and-fixed-source-bias), [M28](#m28-separate-source-copy-and-source-query-obstructions), [M29](#m29-matched-resource-comparisons). This integrates both proof routes and their operational meaning into the complete project account.
 

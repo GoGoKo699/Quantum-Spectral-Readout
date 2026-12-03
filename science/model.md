@@ -1,6 +1,6 @@
 # Task, access models, and theorem map
 
-[Repository overview](../README.md) · [Upper bound](multilevel_algorithm.md) · [Lower bounds](lower_bounds.md) · [Resource comparison](resources.md)
+[Repository overview](../README.md) · [Upper bound](multilevel_algorithm.md) · [Clustered spectra](clustered_spectra.md) · [Lower bounds](lower_bounds.md) · [Resource comparison](resources.md)
 
 ## 1. The mathematical input
 
@@ -55,7 +55,7 @@ when $`f`$ has Lipschitz constant $`L_f`$. The function may be chosen after the 
 
 ### Fresh independent copies
 
-Each request supplies a new copy of the same $`\rho`$. The source input is a product state across requests. The algorithm may retain and measure a specimen repeatedly. The construction uses one specimen for a pair of three-readout medians and then discards it.
+Each request supplies a new copy of the same $`\rho`$. The source input is a product state across requests. The algorithm may retain and measure a specimen repeatedly. A correction uses one specimen for both readout medians and then discards it. The clustered-spectrum estimator uses five readouts per median to localize fine corrections, and its optional pilot uses further repetitions on separate specimens.
 
 No classical description of $`\rho`$, reversible preparation, purification, inverse preparation, or reflection about the source is supplied. Retaining a specimen does require coherent access to its system during the paired experiment. It does not imply coherent access to the process that created it.
 
@@ -116,12 +116,12 @@ The fresh-copy construction has
 
 ```math
 N_\rho=O(\epsilon^{-2}),\qquad
-T=O(\epsilon^{-2}\log^3(1/\epsilon))
+T=O(\epsilon^{-2}\log^2(1/\epsilon))
 ```
 
-or the same asymptotic query bound $`Q_H`$ in the normalized block interface. The longest retained-specimen sequence uses $`O(\epsilon^{-1})`$ interaction time or oracle queries. Classical reconstruction costs $`\widetilde O(\epsilon^{-2})`$ bit operations beyond reading the encoded tolerance. A different sample allocation gives $`O(\epsilon^{-2}\log(1/\epsilon))`$ copies and $`O(\epsilon^{-2}\log^2(1/\epsilon))`$ interaction cost.
+or the same asymptotic query bound $`Q_H`$ in the normalized block interface. A fixed allocation uses at most $`O(\epsilon^{-1})`$ interaction time or oracle queries on a retained specimen. [Clustered spectra](clustered_spectra.md) give a stronger bound for a source concentrated in narrow energy windows. Its optional pilot learns the allocation, with $`O(\epsilon^{-1}\log\log(1/\epsilon))`$ maximum interaction on a pilot specimen. Classical reconstruction costs $`\widetilde O(\epsilon^{-2})`$ bit operations beyond reading the encoded tolerance.
 
-Here logarithmic notation concerns precision dependence; it does not hide the implementation cost of the supplied interface or an unstated state-preparation circuit. The exact theorem and conservative constants are in [the upper proof](multilevel_algorithm.md). No practical constant-factor estimate is made.
+Here logarithmic notation concerns precision dependence, and the supplied interface and preparation costs have separate accounting. The [retained-instrument proof](multilevel_algorithm.md) develops the original algorithm. The [allocation theorem](clustered_spectra.md) establishes the stronger general and instance-dependent costs.
 
 ### Separate minimax lower bounds
 
